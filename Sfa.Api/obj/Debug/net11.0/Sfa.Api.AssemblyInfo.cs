@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("1a2924d5-16e5-4a69-b6e5-cd9115c3c7d5")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("Sfa.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a4377b029d69a319629e0d2df2ec350dd4d4eac0")]
 [assembly: System.Reflection.AssemblyProductAttribute("Sfa.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Sfa.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

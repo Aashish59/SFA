@@ -8,7 +8,7 @@ namespace Sfa.Api.Endpoints;
 
 public static class LeadEndpoints
 {
-  public static void MapLeadEndPoints(this WebApplication app)
+  public static void MapLeadEndpoints(this WebApplication app)
   {
     var leads = app.MapGroup("/api/leads");
     // Show all leads

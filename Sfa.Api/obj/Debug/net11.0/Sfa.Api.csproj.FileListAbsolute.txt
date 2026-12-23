@@ -163,4 +163,14 @@
 /home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/runtimes/win-x64/native/e_sqlite3.dll
 /home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/runtimes/win-x86/native/e_sqlite3.dll
 /home/aashish/sfa/Sfa.Api/obj/Debug/net11.0/Sfa.Api.csproj.AssemblyReference.cache
-/home/aashish/sfa/Sfa.Api/obj/Debug/net11.0/compressed/6vpp89m4go-{0}-9rwhd3p8hg-9rwhd3p8hg.gz
+/home/aashish/sfa/Sfa.Api/obj/Debug/net11.0/Sfa.Api.sourcelink.json
+/home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/Microsoft.Bcl.Cryptography.dll
+/home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/Microsoft.IdentityModel.Abstractions.dll
+/home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/Microsoft.IdentityModel.Logging.dll
+/home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/Microsoft.IdentityModel.Protocols.dll
+/home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/Microsoft.IdentityModel.Tokens.dll
+/home/aashish/sfa/Sfa.Api/bin/Debug/net11.0/System.IdentityModel.Tokens.Jwt.dll
+/home/aashish/sfa/Sfa.Api/obj/Debug/net11.0/compressed/6vpp89m4go-{0}-cifq73pms2-cifq73pms2.gz

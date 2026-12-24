@@ -11,4 +11,8 @@ public class Lead
 
   public LeadStage Stage { get; set; } = LeadStage.New;
 
+  public int? OwnerId { get; set; }
+
+  public int? TerritoryId { get; set; }
+
 }

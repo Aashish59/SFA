@@ -14,7 +14,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261223101126_RenameUsersTable";
+    public override string LastMigrationId => "20261224091615_AddLeadOwner";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -38,6 +38,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Email")
                     .HasColumnType("TEXT");
 
+                b.Property<int?>("OwnerId")
+                    .HasColumnType("INTEGER");
+
                 b.Property<string>("Stage")
                     .IsRequired()
                     .HasColumnType("TEXT");
@@ -46,6 +49,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("REAL");
 
                 b.HasKey("Id");
+
+                b.HasIndex("OwnerId");
 
                 b.ToTable("Leads");
             });
@@ -78,6 +83,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("Users");
+            });
+
+        modelBuilder.Entity("Sfa.Api.Models.Lead", b =>
+            {
+                b.HasOne("Sfa.Api.Models.User", null)
+                    .WithMany()
+                    .HasForeignKey("OwnerId");
             });
 #pragma warning restore 612, 618
     }

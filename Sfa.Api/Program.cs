@@ -58,5 +58,7 @@ app.UseAuthorization();
 app.MapGet("/", () => "My SFA app is running!");
 app.MapAuthEndpoints();
 app.MapLeadEndpoints();
+app.MapUserEndPoints();
+app.MapTerritoryEndpoints();
 
 app.Run();

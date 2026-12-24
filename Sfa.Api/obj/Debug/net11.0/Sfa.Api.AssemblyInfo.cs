@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Sfa.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a4377b029d69a319629e0d2df2ec350dd4d4eac0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83fa05a143a5c5989717d4e0a4a20b4285913b9f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Sfa.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Sfa.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

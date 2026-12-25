@@ -60,5 +60,6 @@ app.MapAuthEndpoints();
 app.MapLeadEndpoints();
 app.MapUserEndPoints();
 app.MapTerritoryEndpoints();
+app.MapReportEndpoints();
 
 app.Run();

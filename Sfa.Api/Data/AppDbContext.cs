@@ -8,6 +8,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
   public DbSet<Lead> Leads => Set<Lead>();
   public DbSet<User> Users => Set<User>();
 
+  public DbSet<LeadNote> LeadNotes => Set<LeadNote>();
   public DbSet<Territory> Territories => Set<Territory>();
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -34,5 +35,15 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     .HasOne<Territory>()
     .WithMany()
     .HasForeignKey(l => l.TerritoryId);
+
+    modelBuilder.Entity<LeadNote>()
+    .HasOne<Lead>()
+    .WithMany()
+    .HasForeignKey(n => n.LeadId);
+
+    modelBuilder.Entity<LeadNote>()
+        .HasOne<User>()
+        .WithMany()
+        .HasForeignKey(n => n.UserId);
   }
 }

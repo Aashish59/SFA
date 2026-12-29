@@ -8,6 +8,7 @@ using Sfa.Api.Data;
 using Sfa.Api.Endpoints;
 using Sfa.Api.Models;
 using Sfa.Api.Services;
+using Sfa.Api.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,8 +40,19 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         NameClaimType = "name",
         RoleClaimType = "role"
       };
+      // SignalR sends the token in the address, not in a header
+      options.Events = new JwtBearerEvents
+      {
+        OnMessageReceived = context =>
+        {
+          if (context.HttpContext.Request.Path.StartsWithSegments("/hubs"))
+            context.Token = context.Request.Query["access_token"];
+          return Task.CompletedTask;
+        }
+      };
     });
 builder.Services.AddAuthorization();
+builder.Services.AddSignalR();
 
 var app = builder.Build();
 
@@ -61,5 +73,6 @@ app.MapLeadEndpoints();
 app.MapUserEndPoints();
 app.MapTerritoryEndpoints();
 app.MapReportEndpoints();
+app.MapHub<SfaHub>("/hubs/sfa");
 
 app.Run();

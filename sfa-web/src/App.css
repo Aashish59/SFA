@@ -51,3 +51,10 @@ label {
   margin: 0;
   color: #b91c1c;
 }
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}

@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using Sfa.Api.Data;
 using Sfa.Api.Models;
 using Sfa.Api.Requests;
+using Microsoft.AspNetCore.SignalR;
+using Sfa.Api.Hubs;
 
 namespace Sfa.Api.Endpoints;
 
@@ -11,6 +13,21 @@ public static class LeadEndpoints
   public static void MapLeadEndpoints(this WebApplication app)
   {
     var leads = app.MapGroup("/api/leads").RequireAuthorization();
+
+    // After any change, tell every connected browser
+    leads.AddEndpointFilter(async (context, next) =>
+    {
+      var result = await next(context);
+
+      if (!HttpMethods.IsGet(context.HttpContext.Request.Method))
+      {
+        var hub = context.HttpContext.RequestServices
+          .GetRequiredService<IHubContext<SfaHub>>();
+        await hub.Clients.All.SendAsync("leadsChanged");
+      }
+
+      return result;
+    });
 
     // Show leads, with optional search and stage filter
     leads.MapGet("/", async (string? search, LeadStage? stage,

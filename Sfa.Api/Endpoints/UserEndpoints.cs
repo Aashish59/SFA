@@ -16,7 +16,7 @@ public static class UserEndpoints
     users.MapGet("/", async (AppDbContext db) =>
       await db.Users
         .OrderBy(u => u.Name)
-        .Select(u => new { u.Id, u.Name, u.Email, u.Role })
+        .Select(u => new { u.Id, u.Name, u.Email, u.Role, u.TerritoryId })
         .ToListAsync());
 
     users.MapPost("/", async (CreateUserRequest request, AppDbContext db, IPasswordHasher<User> hasher) =>
@@ -64,9 +64,15 @@ public static class UserEndpoints
    });
 
 
-
+    // Show all reps, for assigning leads (managers and admins)
+    app.MapGet("/api/reps", async (AppDbContext db) =>
+        await db.Users
+            .Where(u => u.Role == Role.Rep)
+            .OrderBy(u => u.Name)
+            .Select(u => new { u.Id, u.Name })
+            .ToListAsync())
+        .RequireAuthorization(policy => policy.RequireRole("Manager", "Admin"));
 
   }
-
 
 }
